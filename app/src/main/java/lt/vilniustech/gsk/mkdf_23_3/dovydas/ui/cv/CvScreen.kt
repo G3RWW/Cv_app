@@ -44,9 +44,9 @@ import lt.vilniustech.gsk.mkdf_23_3.dovydas.data.CvSection
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.data.DefaultContent
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.ConfirmDeleteDialog
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.RequiredTextField
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.CelCard
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SectionHeader
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.Tag
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.CelCard
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SectionHeader
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.Tag
 
 @Composable
 private fun CvSection.accent(): Color = when (this) {

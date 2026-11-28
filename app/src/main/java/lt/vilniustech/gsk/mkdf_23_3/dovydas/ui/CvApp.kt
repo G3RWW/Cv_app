@@ -55,9 +55,15 @@ import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.contact.ContactScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.cv.CvScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.home.HomeActions
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.home.HomeScreen
+import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.home.HomeViewModel
+import lt.vilniustech.gsk.mkdf_23_3.photostudio.PhotoStudio
+import lt.vilniustech.gsk.mkdf_23_3.photostudio.StudioConfig
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.portfolio.PortfolioScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.share.ShareScreen
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SpaceBackground
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SpaceBackground
+
+/** Shared photo studio module (camera, editor, fox filter, history), also shipped as the FoxCam app. */
+private const val STUDIO_ROUTE = "studio"
 
 enum class Destination(val route: String, @StringRes val label: Int, val icon: ImageVector) {
     HOME("home", R.string.nav_home, Icons.Default.Home),
@@ -77,6 +83,8 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val current = Destination.entries.firstOrNull { it.route == backStackEntry?.destination?.route } ?: Destination.HOME
+    // The photo studio is full screen: no app bars, it has its own controls.
+    val inStudio = backStackEntry?.destination?.route == STUDIO_ROUTE
     val compact = LocalConfiguration.current.screenWidthDp < 600
 
     val navigate: (Destination) -> Unit = { destination ->
@@ -109,7 +117,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
             containerColor = Color.Transparent,
             contentColor = colors.onBackground,
             topBar = {
-                TopAppBar(
+                if (!inStudio) TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
                     title = {
                         Text(
@@ -129,7 +137,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
                 )
             },
             bottomBar = {
-                if (compact) {
+                if (compact && !inStudio) {
                     NavigationBar(containerColor = colors.surfaceContainerLowest.copy(alpha = 0.92f)) {
                         Destination.entries.forEach {
                             NavigationBarItem(
@@ -146,7 +154,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
             contentWindowInsets = WindowInsets.safeDrawing,
         ) { padding ->
             Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-                if (!compact) {
+                if (!compact && !inStudio) {
                     NavigationRail(windowInsets = WindowInsets(0), containerColor = Color.Transparent) {
                         Spacer(Modifier.height(8.dp))
                         Destination.entries.forEach {
@@ -173,6 +181,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
                                 openPortfolio = { navigate(Destination.PORTFOLIO) },
                                 openShare = { navigate(Destination.SHARE) },
                                 openContact = { navigate(Destination.CONTACT) },
+                                openStudio = { navController.navigate(STUDIO_ROUTE) },
                             ),
                         )
                     }
@@ -180,6 +189,20 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
                     composable(Destination.PORTFOLIO.route) { PortfolioScreen(viewModel(factory = viewModelFactory)) }
                     composable(Destination.SHARE.route) { ShareScreen() }
                     composable(Destination.CONTACT.route) { ContactScreen() }
+                    composable(STUDIO_ROUTE) {
+                        val home: HomeViewModel = viewModel(factory = viewModelFactory)
+                        PhotoStudio(
+                            config = StudioConfig(
+                                stamp = stringResource(R.string.photo_stamp),
+                                album = "CvCard",
+                                onUseAsProfilePhoto = { photo ->
+                                    home.setPhoto(photo)
+                                    navController.popBackStack(Destination.HOME.route, inclusive = false)
+                                },
+                            ),
+                            onExit = { navController.popBackStack() },
+                        )
+                    }
                 }
             }
         }

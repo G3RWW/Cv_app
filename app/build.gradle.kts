@@ -22,8 +22,8 @@ android {
         applicationId = "lt.vilniustech.gsk.mkdf_23_3.dovydas"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
     }
 
     signingConfigs {
@@ -70,6 +70,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":designsystem"))
+    implementation(project(":photostudio"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.activity.compose)

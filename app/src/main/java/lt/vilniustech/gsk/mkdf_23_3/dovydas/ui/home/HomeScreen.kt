@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Share
@@ -65,10 +66,10 @@ import coil3.compose.AsyncImage
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.R
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.composeEmail
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.openLink
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.CelCard
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SectionHeader
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SpaceFox
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.Tag
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.CelCard
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SectionHeader
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SpaceFox
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.Tag
 import java.io.File
 
 // Same page as the privacy policy URL in Play Console (docs/privacy.html on the Worker).
@@ -81,6 +82,7 @@ class HomeActions(
     val openPortfolio: () -> Unit,
     val openShare: () -> Unit,
     val openContact: () -> Unit,
+    val openStudio: () -> Unit,
 )
 
 @Composable
@@ -255,6 +257,7 @@ private fun ActionButtons(actions: HomeActions) {
         ActionButton(Icons.Default.Person, R.string.home_view_cv, ButtonDefaults.buttonColors(colors.primary, colors.onPrimary), actions.openCv)
         ActionButton(Icons.Default.Star, R.string.home_view_portfolio, ButtonDefaults.buttonColors(colors.secondary, colors.onSecondary), actions.openPortfolio)
         ActionButton(Icons.Default.Share, R.string.home_share, ButtonDefaults.buttonColors(colors.tertiary, colors.onTertiary), actions.openShare)
+        ActionButton(Icons.Default.Face, R.string.home_studio, ButtonDefaults.buttonColors(colors.primaryContainer, colors.onPrimaryContainer), actions.openStudio)
         OutlinedButton(
             onClick = actions.openContact,
             modifier = Modifier.fillMaxWidth(),

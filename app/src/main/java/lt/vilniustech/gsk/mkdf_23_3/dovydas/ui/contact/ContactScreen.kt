@@ -37,8 +37,8 @@ import androidx.compose.ui.unit.dp
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.R
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.RequiredTextField
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.composeEmail
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.CelCard
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SectionHeader
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.CelCard
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SectionHeader
 
 private fun isEmail(text: String) = Patterns.EMAIL_ADDRESS.matcher(text.trim()).matches()
 

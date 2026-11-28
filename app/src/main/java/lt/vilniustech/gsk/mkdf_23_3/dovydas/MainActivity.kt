@@ -7,7 +7,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.CvApp
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.CvTheme
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SpaceFoxTheme
 
 // AppCompatActivity (not ComponentActivity) so AppCompatDelegate.setApplicationLocales can
 // switch the language at runtime on every Android version.
@@ -21,7 +21,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val factory = (application as CvApplication).container.viewModelFactory
         setContent {
-            CvTheme {
+            SpaceFoxTheme {
                 CvApp(factory)
             }
         }

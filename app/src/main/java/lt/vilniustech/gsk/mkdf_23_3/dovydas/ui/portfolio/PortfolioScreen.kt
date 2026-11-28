@@ -45,9 +45,9 @@ import lt.vilniustech.gsk.mkdf_23_3.dovydas.data.PortfolioItem
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.ConfirmDeleteDialog
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.RequiredTextField
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.openLink
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.CelCard
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.Tag
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.accentFor
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.CelCard
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.Tag
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.accentFor
 
 @Composable
 fun PortfolioScreen(viewModel: PortfolioViewModel) {
