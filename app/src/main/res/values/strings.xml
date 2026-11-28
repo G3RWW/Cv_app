@@ -147,4 +147,44 @@
     <string name="contact_subject">Question from %1$s</string>
     <string name="contact_body">Name: %1$s\nEmail: %2$s\nPhone: %3$s\n\nQuestion:\n%4$s</string>
     <string name="contact_hint_app">The message opens in your email app, ready to send.</string>
+
+    <!-- Photo booth -->
+    <!-- Stamped on every emailed photo: name, surname, group. -->
+    <string name="booth_signature" translatable="false">Dovydas Gencevičius, MKDf-23/3</string>
+    <string name="nav_booth">Photo booth</string>
+    <string name="home_photo_booth">Photo booth</string>
+    <string name="booth_camera_needed">The photo booth needs the camera to take your photo.</string>
+    <string name="booth_allow_camera">Allow camera</string>
+    <string name="booth_capture">Take photo</string>
+    <string name="booth_capture_failed">Could not take the photo</string>
+    <string name="booth_camera_failed">Could not open the camera</string>
+    <string name="booth_switch_camera">Switch camera</string>
+    <string name="booth_retake">Retake</string>
+    <string name="booth_use_photo">Use photo</string>
+    <string name="booth_draw">Draw</string>
+    <string name="booth_move">Move</string>
+    <string name="booth_sticker">Sticker</string>
+    <string name="booth_text">Text</string>
+    <string name="booth_frame">Frame</string>
+    <string name="booth_size">Size</string>
+    <string name="booth_color">Colour %1$d</string>
+    <string name="booth_filter_none">Original</string>
+    <string name="booth_filter_sepia">Sepia</string>
+    <string name="booth_filter_gray">B&amp;W</string>
+    <string name="booth_filter_sharpen">Sharpen</string>
+    <string name="booth_undo">Undo</string>
+    <string name="booth_redo">Redo</string>
+    <string name="booth_email">Email</string>
+    <string name="booth_set_profile">Set as profile photo</string>
+    <string name="booth_saved">Saved to %1$s</string>
+    <string name="booth_save_failed">Could not save the photo</string>
+    <string name="booth_profile_set">Profile photo updated</string>
+    <string name="booth_add_text">Add greeting text</string>
+    <string name="booth_greeting_default">Greetings!</string>
+    <string name="booth_choose_sticker">Choose a sticker</string>
+    <string name="booth_email_subject">My photo</string>
+    <string name="sticker_glasses">Glasses</string>
+    <string name="sticker_bunny_ears">Bunny ears</string>
+    <string name="sticker_crown">Crown</string>
+    <string name="sticker_nose">Clown nose</string>
 </resources>

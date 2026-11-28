@@ -10,8 +10,9 @@
         android:name="android.hardware.nfc.hce"
         android:required="false" />
 
-    <!-- The camera is optional: the photo is taken by another app via an intent, so no CAMERA
-         permission is needed (declaring it would force a runtime permission request). -->
+    <!-- The photo booth drives the camera itself with CameraX, so it needs CAMERA (asked at
+         runtime). The camera stays optional: the rest of the card works without one. -->
+    <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />

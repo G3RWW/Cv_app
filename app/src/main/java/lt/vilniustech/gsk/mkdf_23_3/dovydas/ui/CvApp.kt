@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Share
@@ -50,6 +51,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.R
+import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.booth.PhotoBoothScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.LanguageMenu
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.contact.ContactScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.cv.CvScreen
@@ -59,12 +61,14 @@ import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.portfolio.PortfolioScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.share.ShareScreen
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SpaceBackground
 
-enum class Destination(val route: String, @StringRes val label: Int, val icon: ImageVector) {
+enum class Destination(val route: String, @StringRes val label: Int, val icon: ImageVector, val inNav: Boolean = true) {
     HOME("home", R.string.nav_home, Icons.Default.Home),
     CV("cv", R.string.nav_cv, Icons.Default.Person),
     PORTFOLIO("portfolio", R.string.nav_portfolio, Icons.Default.Star),
     SHARE("share", R.string.nav_share, Icons.Default.Share),
     CONTACT("contact", R.string.nav_contact, Icons.Default.Email),
+    // Opened from the Home screen, not the navigation bar (it already holds five items).
+    BOOTH("booth", R.string.nav_booth, Icons.Default.Face, inNav = false),
 }
 
 /**
@@ -131,7 +135,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
             bottomBar = {
                 if (compact) {
                     NavigationBar(containerColor = colors.surfaceContainerLowest.copy(alpha = 0.92f)) {
-                        Destination.entries.forEach {
+                        Destination.entries.filter { it.inNav }.forEach {
                             NavigationBarItem(
                                 colors = barItemColors,
                                 selected = it == current,
@@ -149,7 +153,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
                 if (!compact) {
                     NavigationRail(windowInsets = WindowInsets(0), containerColor = Color.Transparent) {
                         Spacer(Modifier.height(8.dp))
-                        Destination.entries.forEach {
+                        Destination.entries.filter { it.inNav }.forEach {
                             NavigationRailItem(
                                 colors = railItemColors,
                                 selected = it == current,
@@ -173,6 +177,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
                                 openPortfolio = { navigate(Destination.PORTFOLIO) },
                                 openShare = { navigate(Destination.SHARE) },
                                 openContact = { navigate(Destination.CONTACT) },
+                                openBooth = { navigate(Destination.BOOTH) },
                             ),
                         )
                     }
@@ -180,6 +185,7 @@ fun CvApp(viewModelFactory: ViewModelProvider.Factory) {
                     composable(Destination.PORTFOLIO.route) { PortfolioScreen(viewModel(factory = viewModelFactory)) }
                     composable(Destination.SHARE.route) { ShareScreen() }
                     composable(Destination.CONTACT.route) { ContactScreen() }
+                    composable(Destination.BOOTH.route) { PhotoBoothScreen(viewModel(factory = viewModelFactory)) }
                 }
             }
         }

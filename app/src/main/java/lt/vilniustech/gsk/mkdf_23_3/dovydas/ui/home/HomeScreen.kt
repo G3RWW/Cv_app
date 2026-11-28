@@ -28,6 +28,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Share
@@ -81,6 +82,7 @@ class HomeActions(
     val openPortfolio: () -> Unit,
     val openShare: () -> Unit,
     val openContact: () -> Unit,
+    val openBooth: () -> Unit,
 )
 
 @Composable
@@ -255,6 +257,7 @@ private fun ActionButtons(actions: HomeActions) {
         ActionButton(Icons.Default.Person, R.string.home_view_cv, ButtonDefaults.buttonColors(colors.primary, colors.onPrimary), actions.openCv)
         ActionButton(Icons.Default.Star, R.string.home_view_portfolio, ButtonDefaults.buttonColors(colors.secondary, colors.onSecondary), actions.openPortfolio)
         ActionButton(Icons.Default.Share, R.string.home_share, ButtonDefaults.buttonColors(colors.tertiary, colors.onTertiary), actions.openShare)
+        ActionButton(Icons.Default.Face, R.string.home_photo_booth, ButtonDefaults.buttonColors(colors.primaryContainer, colors.onPrimaryContainer), actions.openBooth)
         OutlinedButton(
             onClick = actions.openContact,
             modifier = Modifier.fillMaxWidth(),
