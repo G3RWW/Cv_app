@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FoxCam</string>
+    <!-- Printed on every photo sent by email (assignment: name, surname, group). -->
+    <string name="photo_stamp" translatable="false">Dovydas Gencevičius · MKDF23/3</string>
+</resources>

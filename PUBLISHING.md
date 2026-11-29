@@ -20,6 +20,10 @@ Komandos – Windows PowerShell, vykdomos iš projekto aplanko.
 - [ ] Ikona `store/icon-512.png`, grafika `store/feature-graphic-1024x500.png`
 - [ ] Ekrano nuotraukos: telefono (≥ 2), 7" ir 10" planšetės (≥ 1) – iš emuliatoriaus *Pixel 8*, *Pixel Tablet*
 - [ ] *Data safety*: „No data collected“ ir „No data shared“ – atitinka privatumo politiką
+- [ ] **Nuo versijos 1.3 (versionCode 4)** programėlėje yra fotostudija su kamera ir Google ML Kit veido atpažinimu.
+      Prieš pateikdami naują leidimą perskaitykite ML Kit duomenų atskleidimo gaires
+      (<https://developers.google.com/ml-kit/android-data-disclosure>) ir pagal jas atnaujinkite *Data safety* atsakymus
+      (ML Kit per Google Play paslaugas gali siųsti diagnostikos duomenis).
 - [ ] *App access*: „All functionality is available without special access“
 - [ ] *Ads*: No · *Target audience*: 18+ · *Content rating* anketa užpildyta
 - [ ] Parduotuvės aprašymas be pažadų, kurių programėlė nedaro; kontaktinis el. paštas nurodytas

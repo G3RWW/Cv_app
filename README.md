@@ -22,12 +22,12 @@ Kotlin + Jetpack Compose (Material 3), lietuvių ir anglų kalbomis.
 Savas „space fox“ stilius vietoj standartinio Material: visada tamsi kosmoso tema su žvaigždėmis ir ūkais,
 lapės oranžinė, ūko violetinė ir žvaigždžių žydra spalvos, nukirsti kampai, „cel-shaded“ kortelės su kietu
 spalvotu šešėliu, monospace etiketės ir mygtukai, gradientinis nuotraukos rėmelis, geometrinės lapės ikona.
-Viskas – `ui/theme/Theme.kt` ir `ui/theme/Decor.kt`.
+Viskas – modulyje `:designsystem` (`Theme.kt`, `Decor.kt`), kurį naudoja ir FoxCam.
 
 ## Architektūra
 
 ```
-app/src/main/java/lt/vilniustech/gsk/mkdf_23_3/dovydas/
+app/src/main/java/lt/vilniustech/gsk/mkdf_23_3/dovydas/   (vizitinė kortelė; tema – modulyje :designsystem)
 ├── CvApplication.kt       AppContainer: Room DB, DataStore, ViewModel factory
 ├── MainActivity.kt        AppCompatActivity (reikia kalbos perjungimui) + Compose
 ├── data/                  Room entities/DAO, DataStore (nuotrauka), numatytas turinys
@@ -40,7 +40,7 @@ app/src/main/java/lt/vilniustech/gsk/mkdf_23_3/dovydas/
     ├── contact/           Kontaktų forma → el. pašto Intent
     ├── share/             Dalijimosi ekranas (QR + NFC būsena)
     ├── common/            Kalbos meniu, Intent'ai, bendri komponentai
-    └── theme/             „Space fox“ tema, žvaigždžių fonas, cel-shaded kortelės
+    └── (tema – modulyje :designsystem)
 ```
 
 Įdiegtas turinys (pavyzdiniai CV įrašai ir portfolio darbai) imamas iš `strings.xml`, todėl keičiasi kartu su kalba;
@@ -83,3 +83,37 @@ PowerShell, iš projekto aplanko:
 (`wrangler.jsonc` + `worker.js`, automatiškai po kiekvieno push į `main`):
 `https://cv-app.dovydasgencevicius.workers.dev/dovydas.vcf`. `worker.js` nustato `Content-Type: text/vcard`,
 todėl iPhone Safari rodo kontakto peržiūrą, o ne siūlo atsisiųsti failą. Pakeitus kontaktus, atnaujinkite ir `docs/dovydas.vcf`.
+
+---
+
+# FoxCam / Lapės kamera – fotografavimo ir nuotraukų apdorojimo programėlė
+
+Atskira programėlė `lt.vilniustech.gsk.mkdf_23_3.foxcam` (modulis `:foxcam`). Visa kamera ir redaktorius yra
+bibliotekoje `:photostudio`, kurią naudoja ir FoxCam, ir vizitinės kortelės programėlė („Fotostudija“).
+
+| Reikalavimas | Kaip įgyvendinta | Failai (`photostudio/src/main/java/.../photostudio/`) |
+|---|---|---|
+| Kamera valdoma **iš savo programėlės**, mygtukas fotografuoti | CameraX: gyva peržiūra (`PreviewView`), užrakto mygtukas, priekinė/galinė kamera, laikmatis 3/10 s (asmenukei ištiesus ranką ar veidrodyje). Kitas kameros app'sas nekviečiamas; prašoma `CAMERA` leidimo | `camera/CameraScreen.kt` |
+| Parodyti nuotrauką, fotografuoti iš naujo | Peržiūros ekranas: „Fotografuoti iš naujo“ / „Naudoti nuotrauką“ | `camera/ReviewScreen.kt` |
+| Redagavimo režimas su įrankiais | Įrankių juosta: Perkelti, Piešti, Objektai, Tekstas, Rėmelis, Spalva, Filtras, Lapė; viršuje – Atšaukti/Pakartoti, Istorija, Išsaugoti, Siųsti | `editor/EditorScreen.kt` |
+| Siųsti el. paštu, prieš tai uždėti vardą, pavardę, grupę | Prieš siunčiant ant nuotraukos automatiškai uždedama juosta „Dovydas Gencevičius · MKDF23/3“; `ACTION_SEND` su priedu per `FileProvider`, `mailto:` selektorius palieka tik el. pašto programas | `editor/Rendering.kt` (`drawStamp`), `io/PhotoStorage.kt` (`sendByEmail`) |
+| Akiniai, triušio ausys ir kt. **iš paveikslėlio failo** | PNG failai `res/drawable-nodpi/sticker_*.png` (lapės ausys ir nosis, akiniai, kiškio ausys, karūna, žvaigždutė, širdelė); tempiami, didinami ir sukami dviem pirštais | `editor/EditorModel.kt` (`Sticker`), `editor/Rendering.kt` |
+| Sveikinimo tekstas | Dialogas su paruoštais sveikinimais arba savo tekstu; tekstas tempiamas, didinamas | `EditorScreen.kt` (`TextDialog`) |
+| Stilizuotas rėmelis, perkeliamas, keičiamas dydis | 3 stiliai (Klasikinis, Neoninis, Lapės kampai); tempiamas už krašto, dydis – slankikliu arba suspaudus pirštais | `Rendering.kt` (`drawFrameLayer`) |
+| Piešimas pirštu | Įrankis „Piešti“: `pointerInput` + `awaitEachGesture`, kelias (`Path`) su apvaliais galais | `EditorScreen.kt` (`EditorCanvas`) |
+| Spalva ir linijos storis | 8 spalvų paletė ir storio slankiklis; taikoma naujiems ir pažymėtam objektui (tekstui, rėmeliui, linijai) | `EditorScreen.kt` (`PanelContent`) |
+| Filtrai (sepija, nespalvota, ryškinimas…) | Sepija, Nespalvota (`ColorMatrix`), Ryškinti (3×3 sąsūkos branduolys), Lapės švytėjimas, Naktinis dangus | `Rendering.kt` (`applyFilter`, `sharpen`) |
+| Išsaugoti visus pakeitimus į failą | Visi sluoksniai ir filtras perpiešiami pilna raiška (`CanvasDrawScope`) ir įrašomi į galeriją (`MediaStore`, Pictures/FoxCam) | `Rendering.kt` (`renderDocument`), `io/PhotoStorage.kt` (`saveToGallery`) |
+| *(+1)* Undo/redo | Kiekvienas redagavimas – nekintamas `EditorDoc`; `EditHistory` saugo iki 50 žingsnių; visas tempimas = vienas žingsnis. Padengta testais | `editor/EditorModel.kt`, `src/test/.../EditHistoryTest.kt` |
+| *(+1)* Integruota į vizitinės kortelės app'są | Kortelės pradžios ekranas → „Fotostudija“; papildomas mygtukas „Naudoti kortelės nuotraukai“ | `app/.../ui/CvApp.kt`, `PhotoStudio.kt` (`StudioConfig`) |
+| *(+1)* Nuotraukų istorija su žymėmis ir kategorijomis | Room DB saugo `MediaStore` nuorodas; filtrai Visos / ★ Patinkančios / Asmenukės / Veidrodyje / Linksmos / Kitos; nuotrauką galima atidaryti redagavimui, ištrinti | `history/PhotoHistory.kt`, `history/HistoryScreen.kt` |
+| *(+1)* Veido atpažinimas (ML Kit) | Mygtukas „Lapė“: ML Kit randa veidus ir orientyrus (nosį, galvos posūkį); uždedamos lapės ausys ir nosis su ūsais, pasuktos pagal galvą. Tai įprasti sluoksniai – galima koreguoti ir atšaukti | `face/FoxFace.kt` |
+
+### Kaip išbandyti
+
+```powershell
+.\gradlew.bat :foxcam:installDebug
+```
+
+Arba Android Studio viršuje pasirinkite konfigūraciją **foxcam** → Run. Emuliatoriuje kamera rodo virtualią sceną;
+veido atpažinimui geriausia tikras telefonas.

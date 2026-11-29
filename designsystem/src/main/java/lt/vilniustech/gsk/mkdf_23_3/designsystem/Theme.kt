@@ -1,4 +1,4 @@
-package lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme
+package lt.vilniustech.gsk.mkdf_23_3.designsystem
 
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -76,6 +76,6 @@ private val AppTypography = Typography(
 
 /** Always the dark space theme: no dynamic colours, so the app keeps its own identity. */
 @Composable
-fun CvTheme(content: @Composable () -> Unit) {
+fun SpaceFoxTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = Colors, shapes = AppShapes, typography = AppTypography, content = content)
 }

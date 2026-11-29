@@ -47,8 +47,8 @@ import lt.vilniustech.gsk.mkdf_23_3.dovydas.share.NfcShare
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.share.ShareContent
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.share.qrCodeBitmap
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.common.startExternal
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.CelCard
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme.SectionHeader
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.CelCard
+import lt.vilniustech.gsk.mkdf_23_3.designsystem.SectionHeader
 
 const val PORTFOLIO_URL = "https://www.artstation.com/umbravulpecula"
 

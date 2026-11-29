@@ -1,4 +1,4 @@
-package lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.theme
+package lt.vilniustech.gsk.mkdf_23_3.designsystem
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background

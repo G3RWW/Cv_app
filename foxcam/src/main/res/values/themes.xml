@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FoxCam" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/space_background</item>
+    </style>
+    <color name="space_background">#0D0A1E</color>
+    <color name="ic_launcher_background">#2A1B4D</color>
+</resources>
