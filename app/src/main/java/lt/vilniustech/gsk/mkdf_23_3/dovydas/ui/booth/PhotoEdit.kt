@@ -70,10 +70,10 @@ data class Edit(
 class StickerOption(@DrawableRes val res: Int, @StringRes val label: Int)
 
 val STICKERS = listOf(
-    StickerOption(R.drawable.sticker_glasses, R.string.sticker_glasses),
-    StickerOption(R.drawable.sticker_bunny_ears, R.string.sticker_bunny_ears),
-    StickerOption(R.drawable.sticker_crown, R.string.sticker_crown),
-    StickerOption(R.drawable.sticker_nose, R.string.sticker_nose),
+    StickerOption(R.drawable.sticker_fox_glasses, R.string.sticker_fox_glasses),
+    StickerOption(R.drawable.sticker_fox_ears, R.string.sticker_fox_ears),
+    StickerOption(R.drawable.sticker_fox_tail, R.string.sticker_fox_tail),
+    StickerOption(R.drawable.sticker_fox_nose, R.string.sticker_fox_nose),
 )
 
 fun PhotoFilter.applyTo(src: Bitmap): Bitmap = when (this) {

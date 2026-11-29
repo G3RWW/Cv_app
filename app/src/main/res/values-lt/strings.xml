@@ -172,8 +172,8 @@
     <string name="booth_greeting_default">Sveikinimai!</string>
     <string name="booth_choose_sticker">Pasirinkite lipduką</string>
     <string name="booth_email_subject">Mano nuotrauka</string>
-    <string name="sticker_glasses">Akiniai</string>
-    <string name="sticker_bunny_ears">Triušio ausys</string>
-    <string name="sticker_crown">Karūna</string>
-    <string name="sticker_nose">Klouno nosis</string>
+    <string name="sticker_fox_glasses">Lapės akiniai</string>
+    <string name="sticker_fox_ears">Lapės ausys</string>
+    <string name="sticker_fox_tail">Lapės uodega</string>
+    <string name="sticker_fox_nose">Lapės nosis</string>
 </resources>

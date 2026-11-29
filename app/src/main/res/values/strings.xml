@@ -183,8 +183,8 @@
     <string name="booth_greeting_default">Greetings!</string>
     <string name="booth_choose_sticker">Choose a sticker</string>
     <string name="booth_email_subject">My photo</string>
-    <string name="sticker_glasses">Glasses</string>
-    <string name="sticker_bunny_ears">Bunny ears</string>
-    <string name="sticker_crown">Crown</string>
-    <string name="sticker_nose">Clown nose</string>
+    <string name="sticker_fox_glasses">Fox glasses</string>
+    <string name="sticker_fox_ears">Fox ears</string>
+    <string name="sticker_fox_tail">Fox tail</string>
+    <string name="sticker_fox_nose">Fox nose</string>
 </resources>

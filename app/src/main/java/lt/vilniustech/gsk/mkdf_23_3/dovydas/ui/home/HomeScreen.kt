@@ -1,5 +1,7 @@
 package lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.home
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -60,6 +62,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -97,7 +100,7 @@ fun HomeScreen(viewModel: HomeViewModel, actions: HomeActions) {
         pendingPhoto = null
         if (!saved) Toast.makeText(context, R.string.error_photo_cancelled, Toast.LENGTH_SHORT).show()
     }
-    val onTakePhoto = {
+    val launchCamera = {
         val file = viewModel.newPhotoFile()
         val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         pendingPhoto = file.path
@@ -106,6 +109,18 @@ fun HomeScreen(viewModel: HomeViewModel, actions: HomeActions) {
         } catch (e: android.content.ActivityNotFoundException) {
             pendingPhoto = null
             Toast.makeText(context, R.string.error_no_camera, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    // The system camera app refuses to start while CAMERA is declared but not granted, so ask first.
+    val requestCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) launchCamera() else Toast.makeText(context, R.string.error_photo_cancelled, Toast.LENGTH_SHORT).show()
+    }
+    val onTakePhoto = {
+        if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            launchCamera()
+        } else {
+            requestCamera.launch(Manifest.permission.CAMERA)
         }
     }
 
