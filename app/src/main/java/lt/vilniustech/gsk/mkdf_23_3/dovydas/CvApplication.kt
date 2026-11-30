@@ -7,7 +7,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.data.AppDatabase
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.data.ProfileRepository
-import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.booth.PhotoBoothViewModel
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.cv.CvViewModel
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.home.HomeViewModel
 import lt.vilniustech.gsk.mkdf_23_3.dovydas.ui.portfolio.PortfolioViewModel
@@ -25,6 +24,5 @@ class AppContainer(context: Context) {
         initializer { HomeViewModel(profileRepository) }
         initializer { CvViewModel(database.cvDao()) }
         initializer { PortfolioViewModel(database.portfolioDao()) }
-        initializer { PhotoBoothViewModel(context.applicationContext, profileRepository) }
     }
 }

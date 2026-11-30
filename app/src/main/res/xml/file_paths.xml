@@ -3,8 +3,4 @@
     <files-path
         name="photos"
         path="photos/" />
-    <!-- Photo booth: captured and edited photos, shared to the email app. -->
-    <files-path
-        name="booth"
-        path="booth/" />
 </paths>

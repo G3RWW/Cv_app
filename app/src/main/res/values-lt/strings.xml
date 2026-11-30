@@ -139,42 +139,4 @@
     <string name="contact_subject">Klausimas nuo %1$s</string>
     <string name="contact_body">Vardas: %1$s\nEl. paštas: %2$s\nTelefonas: %3$s\n\nKlausimas:\n%4$s</string>
     <string name="contact_hint_app">Laiškas atsidarys jūsų el. pašto programėlėje, paruoštas siųsti.</string>
-
-    <!-- Foto kabina -->
-    <string name="nav_booth">Foto kabina</string>
-    <string name="home_photo_booth">Foto kabina</string>
-    <string name="booth_camera_needed">Foto kabinai reikia kameros, kad galėtų jus nufotografuoti.</string>
-    <string name="booth_allow_camera">Leisti naudoti kamerą</string>
-    <string name="booth_capture">Fotografuoti</string>
-    <string name="booth_capture_failed">Nepavyko nufotografuoti</string>
-    <string name="booth_camera_failed">Nepavyko atidaryti kameros</string>
-    <string name="booth_switch_camera">Perjungti kamerą</string>
-    <string name="booth_retake">Iš naujo</string>
-    <string name="booth_use_photo">Naudoti nuotrauką</string>
-    <string name="booth_draw">Piešti</string>
-    <string name="booth_move">Perkelti</string>
-    <string name="booth_sticker">Lipdukas</string>
-    <string name="booth_text">Tekstas</string>
-    <string name="booth_frame">Rėmelis</string>
-    <string name="booth_size">Dydis</string>
-    <string name="booth_color">Spalva %1$d</string>
-    <string name="booth_filter_none">Originalas</string>
-    <string name="booth_filter_sepia">Sepija</string>
-    <string name="booth_filter_gray">Nespalvota</string>
-    <string name="booth_filter_sharpen">Ryškinti</string>
-    <string name="booth_undo">Atšaukti</string>
-    <string name="booth_redo">Grąžinti</string>
-    <string name="booth_email">El. paštu</string>
-    <string name="booth_set_profile">Nustatyti profilio nuotrauka</string>
-    <string name="booth_saved">Išsaugota: %1$s</string>
-    <string name="booth_save_failed">Nepavyko išsaugoti nuotraukos</string>
-    <string name="booth_profile_set">Profilio nuotrauka atnaujinta</string>
-    <string name="booth_add_text">Pridėti sveikinimo tekstą</string>
-    <string name="booth_greeting_default">Sveikinimai!</string>
-    <string name="booth_choose_sticker">Pasirinkite lipduką</string>
-    <string name="booth_email_subject">Mano nuotrauka</string>
-    <string name="sticker_fox_glasses">Lapės akiniai</string>
-    <string name="sticker_fox_ears">Lapės ausys</string>
-    <string name="sticker_fox_tail">Lapės uodega</string>
-    <string name="sticker_fox_nose">Lapės nosis</string>
 </resources>

@@ -55,7 +55,7 @@
     <string name="studio_leave_text">Pakeitimai bus prarasti, jei pirma neišsaugosite nuotraukos.</string>
     <string name="studio_leave_title">Atmesti pakeitimus?</string>
     <string name="studio_message_capture_failed">Nepavyko nufotografuoti. Bandykite dar kartą.</string>
-    <string name="studio_message_face_error">Veido atpažinimas dar nepasiekiamas. Patikrinkite Google Play paslaugas ir bandykite vėl.</string>
+    <string name="studio_message_face_error">Nepavyko atpažinti veido. Bandykite dar kartą.</string>
     <string name="studio_message_fox_many">Dabar visi – lapės!</string>
     <string name="studio_message_fox_one">Dabar jūs – lapė!</string>
     <string name="studio_message_no_camera">Kamera nepasiekiama</string>

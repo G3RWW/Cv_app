@@ -55,7 +55,7 @@
     <string name="studio_leave_text">Your edits will be lost unless you save the photo first.</string>
     <string name="studio_leave_title">Discard changes?</string>
     <string name="studio_message_capture_failed">Could not take the photo. Try again.</string>
-    <string name="studio_message_face_error">Face detection is not available yet. Check Google Play services and try again.</string>
+    <string name="studio_message_face_error">Face detection failed. Try again.</string>
     <string name="studio_message_fox_many">Everyone is a fox now!</string>
     <string name="studio_message_fox_one">You are a fox now!</string>
     <string name="studio_message_no_camera">No camera available</string>

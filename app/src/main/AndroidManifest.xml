@@ -10,7 +10,7 @@
         android:name="android.hardware.nfc.hce"
         android:required="false" />
 
-    <!-- The photo booth drives the camera itself with CameraX, so it needs CAMERA (asked at
+    <!-- The photo studio (:photostudio) drives the camera itself with CameraX, so it needs CAMERA (asked at
          runtime). The camera stays optional: the rest of the card works without one. -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
