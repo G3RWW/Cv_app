@@ -23,7 +23,7 @@ Komandos – Windows PowerShell, vykdomos iš projekto aplanko.
 - [ ] **Nuo versijos 1.3 (versionCode 4)** programėlėje yra fotostudija su kamera ir Google ML Kit veido atpažinimu.
       Prieš pateikdami naują leidimą perskaitykite ML Kit duomenų atskleidimo gaires
       (<https://developers.google.com/ml-kit/android-data-disclosure>) ir pagal jas atnaujinkite *Data safety* atsakymus
-      (ML Kit per Google Play paslaugas gali siųsti diagnostikos duomenis).
+      (ML Kit modelis įdiegtas programėlėje, nuotraukos niekur nesiunčiamos, bet ML Kit gali siųsti anoniminius diagnostikos duomenis).
 - [ ] *App access*: „All functionality is available without special access“
 - [ ] *Ads*: No · *Target audience*: 18+ · *Content rating* anketa užpildyta
 - [ ] Parduotuvės aprašymas be pažadų, kurių programėlė nedaro; kontaktinis el. paštas nurodytas

@@ -12,7 +12,7 @@ Kotlin + Jetpack Compose (Material 3), lietuvių ir anglų kalbomis.
 | Kontaktų forma – laiškas per kitą app'są (Intent) | Forma (vardas, el. paštas, telefonas, klausimas) su validacija; *Siųsti* – `Intent.ACTION_SENDTO` su `mailto:`, gavėju, tema ir tekstu. Nėra el. pašto programėlės – rodomas pranešimas | `ui/contact/ContactScreen.kt`, `ui/common/Intents.kt` |
 | Lokalizavimas LT / EN + perjungiklis | Visi tekstai `res/values/strings.xml` (EN) ir `res/values-lt/strings.xml` (LT). Viršutinėje juostoje mygtukas **LT / EN** su meniu (Lietuvių / English / Sistemos kalba). Naudojamas `AppCompatDelegate.setApplicationLocales`, pasirinkimas išsaugomas; Android 13+ kalba matoma ir sistemos nustatymuose (`locales_config.xml`) | `ui/common/LanguageMenu.kt` |
 | UI skirtingiems ekranams, vertikaliai ir horizontaliai | < 600dp pločio – apatinė navigacija, ≥ 600dp (gulsčias telefonas, planšetė) – šoninė *NavigationRail*. Pradžios ekranas plačiame ekrane išsidėsto dviem stulpeliais; CV ir portfolio – `LazyVerticalGrid` su `GridCells.Adaptive` (1 stulpelis telefone, 2–4 planšetėje); turinys slenkamas, edge-to-edge, klaviatūra neuždengia laukų | `ui/CvApp.kt`, `ui/home/HomeScreen.kt` |
-| *(+1)* Kamera – nusifotografuoti ir pakeisti nuotrauką | *Nusifotografuoti* → `ActivityResultContracts.TakePicture` (kameros app'sas) į failą per `FileProvider`; failas `filesDir/photos`, kelias – DataStore. CAMERA leidimo nereikia | `ui/home/HomeScreen.kt`, `res/xml/file_paths.xml` |
+| *(+1)* Kamera – nusifotografuoti ir pakeisti nuotrauką | *Nusifotografuoti* → `ActivityResultContracts.TakePicture` (kameros app'sas) į failą per `FileProvider`; failas `filesDir/photos`, kelias – DataStore. Kadangi programėlėje yra ir fotostudija (deklaruotas `CAMERA`), prieš atidarant kameros app'są paprašoma leidimo – kitaip Android neleidžia jos paleisti. Kortelės nuotrauką galima pakeisti ir per Fotostudiją („Naudoti kortelės nuotraukai“) | `ui/home/HomeScreen.kt`, `res/xml/file_paths.xml` |
 | *(+1)* Portfolio vaizdai iš interneto su Coil, placeholder, klaida ir „bandyti dar kartą“ | **Coil 3** `SubcomposeAsyncImage`: kol kraunasi – placeholder paveikslėlis + indikatorius; nepavyko (nėra ryšio, bloga nuoroda) – klaidos paveikslėlis, tekstas ir mygtukas *Bandyti dar kartą* | `ui/portfolio/PortfolioImage.kt`, `res/drawable/image_*.xml` |
 | Papildomai: dalijimasis per QR ir NFC | Ekranas *Dalintis*: pasirinkus **Kontaktas** – vCard (kitas telefonas siūlo išsaugoti kontaktą), **Portfolio** – ArtStation nuoroda. QR kodas generuojamas su ZXing; NFC – telefonas emuliuoja NFC Forum Type 4 žymą (*Host Card Emulation*), todėl kitame telefone programėlės nereikia. Žyma aktyvi tik kol ekranas atidarytas | `ui/share/ShareScreen.kt`, `share/` |
 | Publikavimas Google Play (iki uždaro testavimo) | Release build su R8, pasirašymas per `keystore.properties`, AAB; paketas `lt.vilniustech.gsk.mkdf_23_3.dovydas`. Žingsniai ir pasiruošimo sąrašas – [PUBLISHING.md](PUBLISHING.md). Privatumo politika – <https://cv-app.dovydasgencevicius.workers.dev/privacy.html> (`docs/privacy.html`, nuoroda ir programėlėje). Parduotuvės grafika – `store/` | `app/build.gradle.kts`, `docs/`, `store/` |
@@ -26,6 +26,15 @@ Viskas – modulyje `:designsystem` (`Theme.kt`, `Decor.kt`), kurį naudoja ir F
 
 ## Architektūra
 
+Projektas suskirstytas į Gradle modulius:
+
+| Modulis | Tipas | Paskirtis |
+|---|---|---|
+| `:app` | programėlė | Vizitinė kortelė (`lt.vilniustech.gsk.mkdf_23_3.dovydas`) |
+| `:foxcam` | programėlė | FoxCam – kamera ir nuotraukų redaktorius (`...mkdf_23_3.foxcam`) |
+| `:photostudio` | biblioteka | Kamera, redaktorius, lapės veido filtras, nuotraukų istorija – naudoja abi programėlės |
+| `:designsystem` | biblioteka | Bendra „space fox“ tema ir dekoracijos |
+
 ```
 app/src/main/java/lt/vilniustech/gsk/mkdf_23_3/dovydas/   (vizitinė kortelė; tema – modulyje :designsystem)
 ├── CvApplication.kt       AppContainer: Room DB, DataStore, ViewModel factory
@@ -34,7 +43,7 @@ app/src/main/java/lt/vilniustech/gsk/mkdf_23_3/dovydas/   (vizitinė kortelė; t
 ├── share/                 vCard / nuoroda, QR generavimas, NFC žymos emuliacija (HostApduService)
 └── ui/
     ├── CvApp.kt           Scaffold, navigacija (Navigation Compose), bottom bar / rail
-    ├── home/              Vizitinė kortelė + kamera
+    ├── home/              Vizitinė kortelė + kamera + mygtukas „Fotostudija“ (modulis :photostudio)
     ├── cv/                CV sąrašas, įrašo pridėjimas / trynimas
     ├── portfolio/         Portfolio tinklelis, Coil vaizdai su retry
     ├── contact/           Kontaktų forma → el. pašto Intent
@@ -50,8 +59,7 @@ duomenų bazėje saugomi tik vartotojo pridėti įrašai (jie pažymėti „Prid
 
 - Vardas, el. paštas, ArtStation, GitHub: `res/values/strings.xml` (`profile_*`, nekeičiami vertimuose).
 - Pareigos, aprašymas, CV įrašai: `profile_*`, `cv_*` abiejuose `strings.xml` failuose.
-- Portfolio vaizdai: `data/DefaultContent.kt` – pakeiskite `imageUrl` savo viešai pasiekiamų paveikslėlių nuorodomis
-  (pvz. ArtStation projektų paveikslėlių adresai, GitHub Pages, Imgur). Dabar naudojami `picsum.photos` pavyzdiniai vaizdai.
+- Portfolio vaizdai: `data/DefaultContent.kt` – `imageUrl` (ArtStation paveikslėliai ir `docs/img/` failai Cloudflare Worker'yje).
 
 ## Paleidimas (Windows, Android Studio)
 
@@ -107,7 +115,13 @@ bibliotekoje `:photostudio`, kurią naudoja ir FoxCam, ir vizitinės kortelės p
 | *(+1)* Undo/redo | Kiekvienas redagavimas – nekintamas `EditorDoc`; `EditHistory` saugo iki 50 žingsnių; visas tempimas = vienas žingsnis. Padengta testais | `editor/EditorModel.kt`, `src/test/.../EditHistoryTest.kt` |
 | *(+1)* Integruota į vizitinės kortelės app'są | Kortelės pradžios ekranas → „Fotostudija“; papildomas mygtukas „Naudoti kortelės nuotraukai“ | `app/.../ui/CvApp.kt`, `PhotoStudio.kt` (`StudioConfig`) |
 | *(+1)* Nuotraukų istorija su žymėmis ir kategorijomis | Room DB saugo `MediaStore` nuorodas; filtrai Visos / ★ Patinkančios / Asmenukės / Veidrodyje / Linksmos / Kitos; nuotrauką galima atidaryti redagavimui, ištrinti | `history/PhotoHistory.kt`, `history/HistoryScreen.kt` |
-| *(+1)* Veido atpažinimas (ML Kit) | Mygtukas „Lapė“: ML Kit randa veidus ir orientyrus (nosį, galvos posūkį); uždedamos lapės ausys ir nosis su ūsais, pasuktos pagal galvą. Tai įprasti sluoksniai – galima koreguoti ir atšaukti | `face/FoxFace.kt` |
+| *(+1)* Veido atpažinimas (ML Kit) | Mygtukas 🐾 „Lapė“ (įrankių juostos gale): ML Kit randa veidus ir orientyrus (nosies apačią, galvos pasvirimą); uždedamos lapės ausys ir nosis su ūsais, pasuktos pagal galvą. Modelis įdiegtas programėlėje (`com.google.mlkit:face-detection`), todėl veikia iškart ir be interneto. Tai įprasti sluoksniai – galima koreguoti ir atšaukti | `face/FoxFace.kt`, `StudioViewModel.kt` (`foxify`) |
+
+### Navigacija tarp ekranų
+
+Kamera → Peržiūra → Redaktorius, plius Istorija (`PhotoStudio.kt`, Navigation Compose). Peržiūros ir redaktoriaus
+ekranai įsimena nuotrauką, su kuria buvo atidaryti, o mygtukai veikia tik kai ekranas aktyvus (`dropUnlessResumed`) –
+taip dvigubas paspaudimas ar ekrano perėjimo animacija neiššoka atgal du kartus.
 
 ### Kaip išbandyti
 
@@ -117,3 +131,10 @@ bibliotekoje `:photostudio`, kurią naudoja ir FoxCam, ir vizitinės kortelės p
 
 Arba Android Studio viršuje pasirinkite konfigūraciją **foxcam** → Run. Emuliatoriuje kamera rodo virtualią sceną;
 veido atpažinimui geriausia tikras telefonas.
+
+1. Nusifotografuokite → **Naudoti nuotrauką**.
+2. Įrankių juostą slinkite į galą → 🐾 **Lapė** – ant veido atsiranda ausys ir nosis.
+3. Pridėkite objektą, tekstą, rėmelį, nupieškite ką nors, pakeiskite filtrą; išbandykite **Atšaukti / Pakartoti**.
+4. **Išsaugoti** → nuotrauka galerijoje (Pictures/FoxCam) ir **Istorijoje**; **Siųsti** → el. laiškas su vardo juosta.
+
+Mokymuisi ir programėlės pristatymui – [STUDY_GUIDE.md](STUDY_GUIDE.md).
