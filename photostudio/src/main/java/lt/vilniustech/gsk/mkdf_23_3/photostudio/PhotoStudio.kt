@@ -77,7 +77,7 @@ fun PhotoStudio(config: StudioConfig, onExit: (() -> Unit)? = null) {
                 val retake = dropUnlessResumed { nav.popBackStack() }
                 BackHandler(onBack = retake)
                 if (captured == null) {
-                    LaunchedEffect(Unit) { retake() }
+                    LaunchedEffect(Unit) { nav.popBackStack() } // e.g. after the app was restarted: nothing to review
                 } else {
                     ReviewScreen(
                         photo = captured,
