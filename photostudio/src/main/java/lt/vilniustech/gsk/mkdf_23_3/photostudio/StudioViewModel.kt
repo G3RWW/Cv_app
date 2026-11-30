@@ -96,10 +96,6 @@ class StudioViewModel(application: Application) : AndroidViewModel(application) 
         capturedWithFrontCamera = frontCamera
     }
 
-    fun retake() {
-        captured = null
-    }
-
     fun useCaptured() {
         val bitmap = captured ?: return
         captured = null

@@ -15,6 +15,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -57,30 +60,29 @@ fun PhotoStudio(config: StudioConfig, onExit: (() -> Unit)? = null) {
             composable(Routes.CAMERA) {
                 if (onExit != null) BackHandler(onBack = onExit)
                 CameraScreen(
-                    onCaptured = { photo, front ->
+                    // dropUnlessResumed: ignore a second tap while the screen is already leaving.
+                    onCaptured = dropUnlessResumedWith { photo: Bitmap, front: Boolean ->
                         vm.onCaptured(photo, front)
                         nav.navigate(Routes.REVIEW)
                     },
-                    onOpenHistory = { nav.navigate(Routes.HISTORY) },
+                    onOpenHistory = dropUnlessResumed { nav.navigate(Routes.HISTORY) },
                     onClose = onExit,
                     onError = vm::message,
                 )
             }
             composable(Routes.REVIEW) {
-                val captured = vm.captured
-                val retake = {
-                    vm.retake()
-                    nav.popBackStack()
-                    Unit
-                }
+                // Read once: the photo must stay on screen while this page animates out, even after
+                // the view model has moved on (otherwise the page would "navigate back" a second time).
+                val captured = remember { vm.captured }
+                val retake = dropUnlessResumed { nav.popBackStack() }
                 BackHandler(onBack = retake)
                 if (captured == null) {
-                    LaunchedEffect(Unit) { nav.popBackStack() }
+                    LaunchedEffect(Unit) { retake() }
                 } else {
                     ReviewScreen(
                         photo = captured,
                         onRetake = retake,
-                        onUse = {
+                        onUse = dropUnlessResumed {
                             vm.useCaptured()
                             nav.navigate(Routes.EDITOR) { popUpTo(Routes.CAMERA) }
                         },
@@ -88,21 +90,22 @@ fun PhotoStudio(config: StudioConfig, onExit: (() -> Unit)? = null) {
                 }
             }
             composable(Routes.EDITOR) {
-                if (vm.photo == null) {
+                val photo = remember { vm.photo }
+                if (photo == null) {
                     LaunchedEffect(Unit) { nav.popBackStack(Routes.CAMERA, inclusive = false) }
                 } else {
                     EditorScreen(
                         vm = vm,
                         config = config,
-                        onBack = { nav.popBackStack(Routes.CAMERA, inclusive = false) },
-                        onOpenHistory = { nav.navigate(Routes.HISTORY) },
+                        onBack = dropUnlessResumed { nav.popBackStack(Routes.CAMERA, inclusive = false) },
+                        onOpenHistory = dropUnlessResumed { nav.navigate(Routes.HISTORY) },
                     )
                 }
             }
             composable(Routes.HISTORY) {
                 HistoryScreen(
                     vm = vm,
-                    onBack = { nav.popBackStack() },
+                    onBack = dropUnlessResumed { nav.popBackStack() },
                     onOpen = { saved ->
                         vm.openSaved(saved) { nav.navigate(Routes.EDITOR) { popUpTo(Routes.CAMERA) } }
                     },
@@ -111,4 +114,11 @@ fun PhotoStudio(config: StudioConfig, onExit: (() -> Unit)? = null) {
         }
         SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(bottom = 110.dp))
     }
+}
+
+/** Like [dropUnlessResumed], for a callback with two arguments. */
+@Composable
+private fun <A, B> dropUnlessResumedWith(block: (A, B) -> Unit): (A, B) -> Unit {
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    return { a, b -> if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) block(a, b) }
 }
